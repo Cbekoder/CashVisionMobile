@@ -19,16 +19,16 @@ class SettingsScreen extends StatelessWidget {
           appBar: AppBar(title: Text(strings['settings']!)),
           body: ListView(
             children: [
-              // Voice Feedback
+              // Audio Feedback
               SwitchListTile(
                 title: Text(
-                  strings['ttsEnabled']!,
+                  strings['audioEnabled']!,
                   style: context.textTheme.titleMedium,
                 ),
-                subtitle: const Text('Enable voice announcements'),
-                value: state.settings.ttsEnabled,
+                subtitle: const Text('Enable audio announcements'),
+                value: state.settings.audioEnabled,
                 onChanged: (value) {
-                  context.read<SettingsBloc>().add(const ToggleTtsEvent());
+                  context.read<SettingsBloc>().add(const ToggleAudioEvent());
                 },
                 secondary: const Icon(Icons.volume_up),
               ),

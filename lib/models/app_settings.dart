@@ -1,23 +1,23 @@
 class AppSettings {
   final bool vibrationEnabled;
   final String language; // 'en' or 'uz'
-  final bool ttsEnabled;
+  final bool audioEnabled;
 
   const AppSettings({
     this.vibrationEnabled = true,
     this.language = 'en',
-    this.ttsEnabled = true,
+    this.audioEnabled = true,
   });
 
   AppSettings copyWith({
     bool? vibrationEnabled,
     String? language,
-    bool? ttsEnabled,
+    bool? audioEnabled,
   }) {
     return AppSettings(
       vibrationEnabled: vibrationEnabled ?? this.vibrationEnabled,
       language: language ?? this.language,
-      ttsEnabled: ttsEnabled ?? this.ttsEnabled,
+      audioEnabled: audioEnabled ?? this.audioEnabled,
     );
   }
 
@@ -25,7 +25,7 @@ class AppSettings {
     return {
       'vibrationEnabled': vibrationEnabled,
       'language': language,
-      'ttsEnabled': ttsEnabled,
+      'audioEnabled': audioEnabled,
     };
   }
 
@@ -33,7 +33,7 @@ class AppSettings {
     return AppSettings(
       vibrationEnabled: json['vibrationEnabled'] as bool? ?? true,
       language: json['language'] as String? ?? 'en',
-      ttsEnabled: json['ttsEnabled'] as bool? ?? true,
+      audioEnabled: json['audioEnabled'] as bool? ?? true,
     );
   }
 
@@ -43,16 +43,16 @@ class AppSettings {
     return other is AppSettings &&
         other.vibrationEnabled == vibrationEnabled &&
         other.language == language &&
-        other.ttsEnabled == ttsEnabled;
+        other.audioEnabled == audioEnabled;
   }
 
   @override
   int get hashCode {
-    return Object.hash(vibrationEnabled, language, ttsEnabled);
+    return Object.hash(vibrationEnabled, language, audioEnabled);
   }
 
   @override
   String toString() {
-    return 'AppSettings(vibrationEnabled: $vibrationEnabled, language: $language, ttsEnabled: $ttsEnabled)';
+    return 'AppSettings(vibrationEnabled: $vibrationEnabled, language: $language, audioEnabled: $audioEnabled)';
   }
 }

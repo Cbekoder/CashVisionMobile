@@ -10,7 +10,7 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     : super(SettingsState.initial()) {
     on<LoadSettingsEvent>(_onLoadSettings);
     on<ToggleVibrationEvent>(_onToggleVibration);
-    on<ToggleTtsEvent>(_onToggleTts);
+    on<ToggleAudioEvent>(_onToggleAudio);
     on<ChangeLanguageEvent>(_onChangeLanguage);
   }
 
@@ -56,13 +56,13 @@ class SettingsBloc extends Bloc<SettingsEvent, SettingsState> {
     }
   }
 
-  Future<void> _onToggleTts(
-    ToggleTtsEvent event,
+  Future<void> _onToggleAudio(
+    ToggleAudioEvent event,
     Emitter<SettingsState> emit,
   ) async {
     try {
       final updatedSettings = state.settings.copyWith(
-        ttsEnabled: !state.settings.ttsEnabled,
+        audioEnabled: !state.settings.audioEnabled,
       );
 
       await settingsService.saveSettings(updatedSettings);

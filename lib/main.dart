@@ -6,8 +6,8 @@ import 'bloc/settings/settings_bloc.dart';
 import 'bloc/settings/settings_event.dart';
 import 'bloc/settings/settings_state.dart';
 import 'services/camera_service.dart';
-import 'services/ml_model_service.dart';
-import 'services/tts_service.dart';
+import 'services/api_service.dart';
+import 'services/audio_service.dart';
 import 'services/vibration_service.dart';
 import 'services/settings_service.dart';
 import 'screens/home_screen.dart';
@@ -35,8 +35,8 @@ class MainApp extends StatelessWidget {
     return MultiRepositoryProvider(
       providers: [
         RepositoryProvider(create: (_) => CameraService()),
-        RepositoryProvider(create: (_) => MlModelService()),
-        RepositoryProvider(create: (_) => TtsService()),
+        RepositoryProvider(create: (_) => ApiService()),
+        RepositoryProvider(create: (_) => AudioService()),
         RepositoryProvider(create: (_) => VibrationService()),
         RepositoryProvider.value(value: settingsService),
       ],
@@ -50,8 +50,8 @@ class MainApp extends StatelessWidget {
           BlocProvider(
             create: (context) => ScanBloc(
               cameraService: context.read<CameraService>(),
-              mlModelService: context.read<MlModelService>(),
-              ttsService: context.read<TtsService>(),
+              apiService: context.read<ApiService>(),
+              audioService: context.read<AudioService>(),
               vibrationService: context.read<VibrationService>(),
             ),
           ),

@@ -7,19 +7,14 @@ abstract class ScanEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-class StartScanningEvent extends ScanEvent {
-  const StartScanningEvent();
+class InitializeCameraEvent extends ScanEvent {
+  const InitializeCameraEvent();
 }
 
-class StopScanningEvent extends ScanEvent {
-  const StopScanningEvent();
+class CaptureImageEvent extends ScanEvent {
+  const CaptureImageEvent();
 }
 
-class ProcessFrameEvent extends ScanEvent {
-  final dynamic cameraImage;
-
-  const ProcessFrameEvent(this.cameraImage);
-
-  @override
-  List<Object?> get props => [cameraImage];
+class DisposeCameraEvent extends ScanEvent {
+  const DisposeCameraEvent();
 }

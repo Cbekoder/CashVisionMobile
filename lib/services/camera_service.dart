@@ -1,6 +1,7 @@
-import 'dart:io';
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:path/path.dart' as path;
 
 class CameraService {
   CameraController? _controller;
@@ -28,11 +29,8 @@ class CameraService {
 
       _controller = CameraController(
         camera,
-        ResolutionPreset.medium,
+        ResolutionPreset.high,
         enableAudio: false,
-        imageFormatGroup: Platform.isAndroid
-            ? ImageFormatGroup.nv21
-            : ImageFormatGroup.bgra8888,
       );
 
       await _controller!.initialize();
@@ -43,25 +41,37 @@ class CameraService {
     }
   }
 
-  Future<void> startImageStream(Function(CameraImage) onImage) async {
+  /// Captures a photo and returns the file path
+  Future<String> takePicture() async {
     if (!_isInitialized || _controller == null) {
       throw Exception('Camera not initialized');
     }
 
-    await _controller!.startImageStream(onImage);
-  }
+    if (!_controller!.value.isInitialized) {
+      throw Exception('Camera is not ready');
+    }
 
-  Future<void> stopImageStream() async {
-    if (_controller != null && _controller!.value.isStreamingImages) {
-      await _controller!.stopImageStream();
+    try {
+      // Get temporary directory
+      final tempDir = await getTemporaryDirectory();
+      final timestamp = DateTime.now().millisecondsSinceEpoch;
+      final filePath = path.join(tempDir.path, 'banknote_$timestamp.png');
+
+      // Take picture
+      final XFile image = await _controller!.takePicture();
+
+      // Copy to our desired location
+      await image.saveTo(filePath);
+
+      return filePath;
+    } catch (e) {
+      debugPrint('Error taking picture: $e');
+      rethrow;
     }
   }
 
   Future<void> dispose() async {
     if (_controller != null) {
-      if (_controller!.value.isStreamingImages) {
-        await _controller!.stopImageStream();
-      }
       await _controller!.dispose();
       _controller = null;
       _isInitialized = false;

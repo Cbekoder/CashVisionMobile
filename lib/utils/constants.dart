@@ -38,30 +38,35 @@ class AppConstants {
 class AppStrings {
   // English
   static const Map<String, String> en = {
-    'appName': 'MoneyVision',
+    'appName': 'CashVision',
     'scanButton': 'Scan Banknote',
     'settings': 'Settings',
     'vibration': 'Vibration',
     'language': 'Language',
-    'ttsEnabled': 'Voice Feedback',
+    'audioEnabled': 'Audio Feedback',
     'detecting': 'Detecting...',
     'tapToScan': 'Tap to start scanning',
     'cameraPermission': 'Camera permission required',
     'noCamera': 'No camera available',
     'detected': 'Detected:',
-    'sum': 'som',
+    'sum': 'sum',
     'scanningActive': 'Scanning active',
     'scanningInactive': 'Ready to scan',
+    'captureImage': 'Capture Image',
+    'capturing': 'Capturing...',
+    'processing': 'Processing...',
+    'cameraReady': 'Camera ready',
+    'errorOccurred': 'Error occurred, please try again',
   };
 
   // Uzbek
   static const Map<String, String> uz = {
-    'appName': 'MoneyVision',
+    'appName': 'CashVision',
     'scanButton': 'Pulni Skanerlash',
     'settings': 'Sozlamalar',
     'vibration': 'Tebranish',
     'language': 'Til',
-    'ttsEnabled': 'Ovozli Javob',
+    'audioEnabled': 'Ovozli Javob',
     'detecting': 'Aniqlanmoqda...',
     'tapToScan': 'Skanerlash uchun bosing',
     'cameraPermission': 'Kamera ruxsati kerak',
@@ -70,6 +75,11 @@ class AppStrings {
     'sum': 'so\'m',
     'scanningActive': 'Skanerlash faol',
     'scanningInactive': 'Skanerlash uchun tayyor',
+    'captureImage': 'Suratga olish',
+    'capturing': 'Suratga olinmoqda...',
+    'processing': 'Qayta ishlanmoqda...',
+    'cameraReady': 'Kamera tayyor',
+    'errorOccurred': 'Xatolik yuz berdi, qayta urinib ko\'ring',
   };
 
   static Map<String, String> getStrings(String language) {

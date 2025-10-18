@@ -15,8 +15,8 @@ class ToggleVibrationEvent extends SettingsEvent {
   const ToggleVibrationEvent();
 }
 
-class ToggleTtsEvent extends SettingsEvent {
-  const ToggleTtsEvent();
+class ToggleAudioEvent extends SettingsEvent {
+  const ToggleAudioEvent();
 }
 
 class ChangeLanguageEvent extends SettingsEvent {
