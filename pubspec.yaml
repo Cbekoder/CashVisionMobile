@@ -1,0 +1,43 @@
+name: cashvision
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # State Management
+  flutter_bloc: ^9.1.1
+  equatable: ^2.0.7
+  
+  # Camera & ML
+  camera: ^0.11.2
+  tflite_flutter: ^0.11.0
+  image: ^4.5.4
+  
+  # Accessibility
+  flutter_tts: ^4.2.3
+  vibration: ^3.1.4
+  
+  # Storage
+  shared_preferences: ^2.5.3
+  
+  # Utils
+  permission_handler: ^12.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    - assets/models/labels.txt
+    # Add your TFLite model here:
+    # - assets/models/banknote_model.tflite
