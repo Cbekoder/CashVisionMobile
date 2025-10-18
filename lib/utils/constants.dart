@@ -27,9 +27,10 @@ class AppConstants {
 
   // Denominations for Uzbek Som (you can customize this)
   static const List<String> uzsdenominations = [
-    '1000',
+    '2000',
     '5000',
     '10000',
+    '20000',
     '50000',
     '100000',
   ];
@@ -49,7 +50,7 @@ class AppStrings {
     'cameraPermission': 'Camera permission required',
     'noCamera': 'No camera available',
     'detected': 'Detected:',
-    'sum': 'sum',
+    'sum': 'so\'m',
     'scanningActive': 'Scanning active',
     'scanningInactive': 'Ready to scan',
     'captureImage': 'Capture Image',

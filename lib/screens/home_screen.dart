@@ -100,24 +100,7 @@ class _HomeScreenState extends State<HomeScreen> {
         scanBloc.cameraService.controller!.value.isInitialized) {
       return Stack(
         fit: StackFit.expand,
-        children: [
-          CameraPreview(scanBloc.cameraService.controller!),
-          Center(
-            child: Container(
-              width: MediaQuery.of(context).size.width * 0.85,
-              height: MediaQuery.of(context).size.width * 0.55,
-              decoration: BoxDecoration(
-                border: Border.all(
-                  color: scanState.status == ScanStatus.success
-                      ? Colors.green
-                      : Colors.white.withOpacity(0.7),
-                  width: 3,
-                ),
-                borderRadius: BorderRadius.circular(16),
-              ),
-            ),
-          ),
-        ],
+        children: [CameraPreview(scanBloc.cameraService.controller!)],
       );
     }
 

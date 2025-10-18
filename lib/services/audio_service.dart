@@ -6,10 +6,12 @@ class AudioService {
 
   // Mapping of denomination to audio file
   static const Map<String, String> _audioFiles = {
+    '2000': 'assets/audio/2_ming.mp3',
     '5000': 'assets/audio/5_ming.mp3',
     '10000': 'assets/audio/10_ming.mp3',
     '20000': 'assets/audio/20_ming.mp3',
     '50000': 'assets/audio/50_ming.mp3',
+    '100000': 'assets/audio/100_ming.mp3',
   };
 
   Future<void> initialize() async {
